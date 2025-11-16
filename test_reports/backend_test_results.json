@@ -1,5 +1,5 @@
 {
-  "timestamp": "2025-11-16T20:35:43.592754",
+  "timestamp": "2025-11-16T20:40:10.585940",
   "total_tests": 12,
   "passed_tests": 6,
   "success_rate": 50.0,
@@ -12,17 +12,17 @@
     {
       "test": "GET /api/auth/me",
       "success": false,
-      "details": "Status: 422"
+      "details": "Status: 500"
     },
     {
       "test": "PUT /api/auth/profile",
       "success": false,
-      "details": "Status: 422"
+      "details": "Status: 500"
     },
     {
       "test": "POST /api/listings",
       "success": false,
-      "details": "Status: 422, Response: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"listing_data\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.12/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"request\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.12/v/missing\"}]}"
+      "details": "Status: 500, Response: Internal Server Error"
     },
     {
       "test": "GET /api/listings",
@@ -32,7 +32,7 @@
     {
       "test": "GET /api/listings/my",
       "success": false,
-      "details": "Status: 422"
+      "details": "Status: 500"
     },
     {
       "test": "POST /api/listings/predict",
