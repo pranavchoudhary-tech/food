@@ -90,6 +90,17 @@ function AuthProvider({ children }) {
     }
   };
 
+  if (processingSession || (loading && window.location.hash.includes('session_id='))) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-orange-50">
+        <div className="text-center">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mb-4"></div>
+          <div className="text-xl font-medium text-gray-700">Processing your login...</div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <AuthContext.Provider value={{ user, setUser, loading, logout }}>
       {children}
