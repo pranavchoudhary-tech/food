@@ -319,7 +319,7 @@ Format: Just 3 short bullet points, no extra text."""
         raise HTTPException(status_code=500, detail=str(e))
 
 # Request Routes
-@api_router.post("/requests", response_model=Request)
+@api_router.post("/requests", response_model=FoodRequest)
 async def create_request(req_data: RequestCreate, request: Request):
     user = await get_current_user(request)
     if not user or user.role != "receiver":
@@ -329,7 +329,7 @@ async def create_request(req_data: RequestCreate, request: Request):
     if not listing or listing["status"] != "available":
         raise HTTPException(status_code=404, detail="Listing not available")
     
-    food_request = Request(
+    food_request = FoodRequest(
         listing_id=req_data.listing_id,
         receiver_id=user.id,
         receiver_name=user.name,
