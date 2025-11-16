@@ -207,7 +207,8 @@ async def process_session(response: Response, x_session_id: str = Header(None)):
             secure=True,
             samesite="none",
             path="/",
-            max_age=7*24*60*60
+            max_age=7*24*60*60,
+            domain=".emergentagent.com"
         )
         
         return {"user": user.model_dump(), "session_token": session_token}
