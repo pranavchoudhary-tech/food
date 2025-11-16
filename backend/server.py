@@ -139,11 +139,16 @@ async def get_current_user(request: Request) -> Optional[User]:
     expires_at = session["expires_at"]
     if isinstance(expires_at, str):
         expires_at = datetime.fromisoformat(expires_at)
-    elif expires_at.tzinfo is None:
-        # If datetime is naive, assume it's UTC
+    
+    # Ensure both datetimes are timezone-aware for comparison
+    if expires_at.tzinfo is None:
         expires_at = expires_at.replace(tzinfo=timezone.utc)
     
-    if expires_at < datetime.now(timezone.utc):
+    current_time = datetime.now(timezone.utc)
+    if current_time.tzinfo is None:
+        current_time = current_time.replace(tzinfo=timezone.utc)
+    
+    if expires_at < current_time:
         return None
     
     user_doc = await db.users.find_one({"id": session["user_id"]})
