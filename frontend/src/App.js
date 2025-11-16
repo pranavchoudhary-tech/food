@@ -26,8 +26,10 @@ function AuthProvider({ children }) {
 
     if (sessionIdMatch) {
       const sessionId = sessionIdMatch[1];
+      console.log('[Auth] Found session_id in URL, processing...');
       processSession(sessionId);
     } else {
+      console.log('[Auth] No session_id, checking existing auth...');
       checkAuth();
     }
   }, []);
