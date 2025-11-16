@@ -203,12 +203,11 @@ async def process_session(response: Response, x_session_id: str = Header(None)):
         response.set_cookie(
             key="session_token",
             value=session_token,
-            httponly=True,
+            httponly=False,  # Allow JavaScript access for debugging
             secure=True,
-            samesite="none",
+            samesite="lax",  # Changed from "none" to "lax" for better compatibility
             path="/",
-            max_age=7*24*60*60,
-            domain=".emergentagent.com"
+            max_age=7*24*60*60
         )
         
         return {"user": user.model_dump(), "session_token": session_token}
