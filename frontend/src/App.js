@@ -33,22 +33,32 @@ function AuthProvider({ children }) {
   }, []);
 
   const processSession = async (sessionId) => {
+    console.log('[Auth] Processing session ID:', sessionId);
     try {
       const response = await axios.post(`${API}/auth/session`, {}, {
         headers: { 'X-Session-ID': sessionId },
         withCredentials: true
       });
+      console.log('[Auth] Session processed successfully:', response.data);
       setUser(response.data.user);
       setLoading(false);
-      window.location.hash = '';
+      
+      // Clear the hash from URL
+      if (window.history.replaceState) {
+        window.history.replaceState(null, null, window.location.pathname);
+      } else {
+        window.location.hash = '';
+      }
       
       if (!response.data.user.role) {
+        console.log('[Auth] No role, redirecting to role selection');
         navigate('/select-role');
       } else {
+        console.log('[Auth] Role found:', response.data.user.role);
         navigate(`/${response.data.user.role}`);
       }
     } catch (error) {
-      console.error('Session processing failed:', error);
+      console.error('[Auth] Session processing failed:', error.response?.data || error.message);
       setLoading(false);
       navigate('/');
     }
