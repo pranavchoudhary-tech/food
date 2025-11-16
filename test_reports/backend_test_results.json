@@ -1,0 +1,68 @@
+{
+  "timestamp": "2025-11-16T20:35:43.592754",
+  "total_tests": 12,
+  "passed_tests": 6,
+  "success_rate": 50.0,
+  "test_details": [
+    {
+      "test": "Setup test user",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "GET /api/auth/me",
+      "success": false,
+      "details": "Status: 422"
+    },
+    {
+      "test": "PUT /api/auth/profile",
+      "success": false,
+      "details": "Status: 422"
+    },
+    {
+      "test": "POST /api/listings",
+      "success": false,
+      "details": "Status: 422, Response: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"listing_data\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.12/v/missing\"},{\"type\":\"missing\",\"loc\":[\"body\",\"request\"],\"msg\":\"Field required\",\"input\":null,\"url\":\"https://errors.pydantic.dev/2.12/v/missing\"}]}"
+    },
+    {
+      "test": "GET /api/listings",
+      "success": true,
+      "details": "Found 0 listings"
+    },
+    {
+      "test": "GET /api/listings/my",
+      "success": false,
+      "details": "Status: 422"
+    },
+    {
+      "test": "POST /api/listings/predict",
+      "success": true,
+      "details": "AI prediction received"
+    },
+    {
+      "test": "Request endpoints",
+      "success": false,
+      "details": "No listing ID available"
+    },
+    {
+      "test": "Driver endpoints",
+      "success": false,
+      "details": "No request ID available"
+    },
+    {
+      "test": "GET /api/impact/stats",
+      "success": true,
+      "details": "Stats: {'total_donations': 0, 'completed_donations': 0, 'total_requests': 0, 'meals_delivered': 0, 'meals_saved': 0}"
+    },
+    {
+      "test": "GET /api/impact/user/{user_id}",
+      "success": true,
+      "details": "User stats: {'total_donations': 0, 'completed_donations': 0}"
+    },
+    {
+      "test": "Cleanup test data",
+      "success": true,
+      "details": ""
+    }
+  ]
+}
