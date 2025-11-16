@@ -39,6 +39,7 @@ function AuthProvider({ children }) {
         withCredentials: true
       });
       setUser(response.data.user);
+      setLoading(false);
       window.location.hash = '';
       
       if (!response.data.user.role) {
@@ -49,6 +50,7 @@ function AuthProvider({ children }) {
     } catch (error) {
       console.error('Session processing failed:', error);
       setLoading(false);
+      navigate('/');
     }
   };
 
