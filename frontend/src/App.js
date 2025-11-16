@@ -46,6 +46,7 @@ function AuthProvider({ children }) {
       console.log('[Auth] Session processed successfully:', response.data);
       setUser(response.data.user);
       setLoading(false);
+      setProcessingSession(false);
       
       // Clear the hash from URL
       if (window.history.replaceState) {
@@ -64,6 +65,7 @@ function AuthProvider({ children }) {
     } catch (error) {
       console.error('[Auth] Session processing failed:', error.response?.data || error.message);
       setLoading(false);
+      setProcessingSession(false);
       navigate('/');
     }
   };
