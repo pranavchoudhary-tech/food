@@ -61,7 +61,7 @@ class FoodListing(BaseModel):
     status: str = "available"  # available, assigned, completed
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-class Request(BaseModel):
+class FoodRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     listing_id: str
