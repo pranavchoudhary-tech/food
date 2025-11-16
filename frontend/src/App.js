@@ -17,6 +17,7 @@ export const AuthContext = React.createContext();
 function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [processingSession, setProcessingSession] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -27,6 +28,7 @@ function AuthProvider({ children }) {
     if (sessionIdMatch) {
       const sessionId = sessionIdMatch[1];
       console.log('[Auth] Found session_id in URL, processing...');
+      setProcessingSession(true);
       processSession(sessionId);
     } else {
       console.log('[Auth] No session_id, checking existing auth...');
