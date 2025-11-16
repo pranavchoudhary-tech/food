@@ -1,8 +1,8 @@
 {
-  "timestamp": "2025-11-16T20:40:41.113716",
-  "total_tests": 12,
-  "passed_tests": 6,
-  "success_rate": 50.0,
+  "timestamp": "2025-11-16T20:41:07.580488",
+  "total_tests": 14,
+  "passed_tests": 14,
+  "success_rate": 100.0,
   "test_details": [
     {
       "test": "Setup test user",
@@ -11,28 +11,28 @@
     },
     {
       "test": "GET /api/auth/me",
-      "success": false,
-      "details": "Status: 500"
+      "success": true,
+      "details": ""
     },
     {
       "test": "PUT /api/auth/profile",
-      "success": false,
-      "details": "Status: 500"
+      "success": true,
+      "details": ""
     },
     {
       "test": "POST /api/listings",
-      "success": false,
-      "details": "Status: 500, Response: Internal Server Error"
+      "success": true,
+      "details": ""
     },
     {
       "test": "GET /api/listings",
       "success": true,
-      "details": "Found 0 listings"
+      "details": "Found 1 listings"
     },
     {
       "test": "GET /api/listings/my",
-      "success": false,
-      "details": "Status: 500"
+      "success": true,
+      "details": "Found 1 my listings"
     },
     {
       "test": "POST /api/listings/predict",
@@ -40,24 +40,34 @@
       "details": "AI prediction received"
     },
     {
-      "test": "Request endpoints",
-      "success": false,
-      "details": "No listing ID available"
+      "test": "POST /api/requests",
+      "success": true,
+      "details": ""
     },
     {
-      "test": "Driver endpoints",
-      "success": false,
-      "details": "No request ID available"
+      "test": "GET /api/requests",
+      "success": true,
+      "details": "Found 1 requests"
+    },
+    {
+      "test": "GET /api/drivers",
+      "success": true,
+      "details": "Found 1 drivers"
+    },
+    {
+      "test": "GET /api/deliveries",
+      "success": true,
+      "details": "Found 0 deliveries"
     },
     {
       "test": "GET /api/impact/stats",
       "success": true,
-      "details": "Stats: {'total_donations': 0, 'completed_donations': 0, 'total_requests': 0, 'meals_delivered': 0, 'meals_saved': 0}"
+      "details": "Stats: {'total_donations': 1, 'completed_donations': 0, 'total_requests': 1, 'meals_delivered': 0, 'meals_saved': 0}"
     },
     {
       "test": "GET /api/impact/user/{user_id}",
       "success": true,
-      "details": "User stats: {'total_donations': 0, 'completed_donations': 0}"
+      "details": "User stats: {'total_donations': 1, 'completed_donations': 0}"
     },
     {
       "test": "Cleanup test data",
