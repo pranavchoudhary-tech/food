@@ -13,19 +13,19 @@ Three test accounts have been created, one for each role:
 ### 1. DONOR Account (Restaurant/Supermarket/Wedding)
 - **Email**: donor@foodmatch.test
 - **Name**: Test Donor (Restaurant)
-- **Session Token**: `donor_session_1763329948180`
+- **Session Token**: `donor_session_1764438729482`
 - **Location**: 123 Main St, San Francisco, CA (37.7749, -122.4194)
 
 ### 2. RECEIVER Account (NGO/Food Bank/Shelter)
 - **Email**: receiver@foodmatch.test
 - **Name**: Test Receiver (Food Bank)
-- **Session Token**: `receiver_session_1763329948180`
+- **Session Token**: `receiver_session_1764438729482`
 - **Location**: 456 Market St, San Francisco, CA (37.7849, -122.4094)
 
 ### 3. DRIVER Account (Volunteer/Delivery)
 - **Email**: driver@foodmatch.test
 - **Name**: Test Driver (Volunteer)
-- **Session Token**: `driver_session_1763329948180`
+- **Session Token**: `driver_session_1764438729482`
 - **Location**: 789 Mission St, San Francisco, CA (37.7949, -122.3994)
 
 ## How to Test in Browser
