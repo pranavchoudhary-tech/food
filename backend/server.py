@@ -378,7 +378,7 @@ async def get_requests(request: Request):
         requests = await db.requests.find({"receiver_id": user.id}, {"_id": 0}).sort("requested_at", -1).to_list(100)
     elif user.role == "donor":
         my_listings = await db.food_listings.find({"donor_id": user.id}, {"_id": 0}).to_list(1000)
-        listing_ids = [l["id"] for l in my_listings]
+        listing_ids = [listing["id"] for listing in my_listings]
         requests = await db.requests.find({"listing_id": {"$in": listing_ids}}, {"_id": 0}).sort("requested_at", -1).to_list(100)
     else:
         requests = []
