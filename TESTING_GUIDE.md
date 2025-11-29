@@ -39,15 +39,15 @@ Three test accounts have been created, one for each role:
 
 ```javascript
 // For Donor Dashboard
-document.cookie = "session_token=donor_session_1763329948180; path=/; secure; samesite=lax";
+document.cookie = "session_token=donor_session_1764438729482; path=/; secure; samesite=lax";
 window.location.href = "/donor";
 
 // For Receiver Dashboard
-document.cookie = "session_token=receiver_session_1763329948180; path=/; secure; samesite=lax";
+document.cookie = "session_token=receiver_session_1764438729482; path=/; secure; samesite=lax";
 window.location.href = "/receiver";
 
 // For Driver Dashboard
-document.cookie = "session_token=driver_session_1763329948180; path=/; secure; samesite=lax";
+document.cookie = "session_token=driver_session_1764438729482; path=/; secure; samesite=lax";
 window.location.href = "/driver";
 ```
 
