@@ -138,16 +138,19 @@ async def get_current_user(request: Request) -> Optional[User]:
     # Handle both string and datetime formats for expires_at
     expires_at = session["expires_at"]
     if isinstance(expires_at, str):
-        expires_at = datetime.fromisoformat(expires_at)
+        # Parse ISO format string and ensure UTC timezone
+        expires_at = datetime.fromisoformat(expires_at.replace('Z', '+00:00'))
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+    elif isinstance(expires_at, datetime):
+        # Ensure datetime has timezone
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
     
-    # Ensure both datetimes are timezone-aware for comparison
-    if expires_at.tzinfo is None:
-        expires_at = expires_at.replace(tzinfo=timezone.utc)
-    
+    # Get current time with UTC timezone
     current_time = datetime.now(timezone.utc)
-    if current_time.tzinfo is None:
-        current_time = current_time.replace(tzinfo=timezone.utc)
     
+    # Check if session has expired
     if expires_at < current_time:
         return None
     
