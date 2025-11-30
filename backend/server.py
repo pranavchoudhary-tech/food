@@ -177,16 +177,23 @@ async def get_user_from_token(token: str) -> Optional[User]:
 
 # Helper Functions
 async def get_current_user(request: Request) -> Optional[User]:
-    session_token = request.cookies.get("session_token")
-    if not session_token:
+    # Try to get token from cookie or Authorization header
+    token = request.cookies.get("session_token")
+    if not token:
         auth_header = request.headers.get("Authorization")
         if auth_header and auth_header.startswith("Bearer "):
-            session_token = auth_header.split(" ")[1]
+            token = auth_header.split(" ")[1]
     
-    if not session_token:
+    if not token:
         return None
     
-    session = await db.user_sessions.find_one({"session_token": session_token})
+    # First try JWT token authentication
+    user = await get_user_from_token(token)
+    if user:
+        return user
+    
+    # Fallback to session-based authentication (OAuth)
+    session = await db.user_sessions.find_one({"session_token": token})
     if not session:
         return None
     
