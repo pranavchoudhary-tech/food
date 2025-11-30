@@ -72,13 +72,16 @@ function AuthProvider({ children }) {
     if (sessionIdMatch) {
       const sessionId = sessionIdMatch[1];
       console.log('[Auth] Found session_id in URL, processing...');
-      setProcessingSession(true);
-      processSession(sessionId);
+      // Schedule processing to avoid synchronous setState in effect
+      Promise.resolve().then(() => {
+        setProcessingSession(true);
+        processSession(sessionId);
+      });
     } else {
       console.log('[Auth] No session_id, checking existing auth...');
       checkAuth();
     }
-  }, [processSession, checkAuth, setProcessingSession]);
+  }, [processSession, checkAuth]);
 
   const logout = async () => {
     try {
