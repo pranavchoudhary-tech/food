@@ -63,7 +63,22 @@ function AuthProvider({ children }) {
     } catch (error) {
       setLoading(false);
     }
-  };
+  }, [setUser, setLoading]);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    const sessionIdMatch = hash.match(/session_id=([^&]+)/);
+
+    if (sessionIdMatch) {
+      const sessionId = sessionIdMatch[1];
+      console.log('[Auth] Found session_id in URL, processing...');
+      setProcessingSession(true);
+      processSession(sessionId);
+    } else {
+      console.log('[Auth] No session_id, checking existing auth...');
+      checkAuth();
+    }
+  }, [processSession, checkAuth, setProcessingSession]);
 
   const logout = async () => {
     try {
