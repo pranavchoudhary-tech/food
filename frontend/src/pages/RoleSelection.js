@@ -42,7 +42,7 @@ const RoleSelection = () => {
             Choose Your Role
           </h1>
           <p className="text-lg text-gray-600">
-            Welcome, {user?.name}! Select how you'd like to contribute to FoodMatch.
+            Welcome, {user?.name}! Select how you&apos;d like to contribute to FoodMatch.
           </p>
         </div>
 
