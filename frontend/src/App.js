@@ -82,8 +82,7 @@ function AuthProvider({ children }) {
     };
     
     initAuth();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [processSession, checkAuth, setProcessingSession]);
 
   const logout = async () => {
     try {
