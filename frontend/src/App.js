@@ -66,22 +66,24 @@ function AuthProvider({ children }) {
   }, [setUser, setLoading]);
 
   useEffect(() => {
-    const hash = window.location.hash;
-    const sessionIdMatch = hash.match(/session_id=([^&]+)/);
+    const initAuth = async () => {
+      const hash = window.location.hash;
+      const sessionIdMatch = hash.match(/session_id=([^&]+)/);
 
-    if (sessionIdMatch) {
-      const sessionId = sessionIdMatch[1];
-      console.log('[Auth] Found session_id in URL, processing...');
-      // Schedule processing to avoid synchronous setState in effect
-      Promise.resolve().then(() => {
+      if (sessionIdMatch) {
+        const sessionId = sessionIdMatch[1];
+        console.log('[Auth] Found session_id in URL, processing...');
         setProcessingSession(true);
-        processSession(sessionId);
-      });
-    } else {
-      console.log('[Auth] No session_id, checking existing auth...');
-      checkAuth();
-    }
-  }, [processSession, checkAuth]);
+        await processSession(sessionId);
+      } else {
+        console.log('[Auth] No session_id, checking existing auth...');
+        await checkAuth();
+      }
+    };
+    
+    initAuth();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const logout = async () => {
     try {
