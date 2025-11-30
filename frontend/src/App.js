@@ -21,22 +21,7 @@ function AuthProvider({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  useEffect(() => {
-    const hash = window.location.hash;
-    const sessionIdMatch = hash.match(/session_id=([^&]+)/);
-
-    if (sessionIdMatch) {
-      const sessionId = sessionIdMatch[1];
-      console.log('[Auth] Found session_id in URL, processing...');
-      setProcessingSession(true);
-      processSession(sessionId);
-    } else {
-      console.log('[Auth] No session_id, checking existing auth...');
-      checkAuth();
-    }
-  }, []);
-
-  const processSession = async (sessionId) => {
+  const processSession = React.useCallback(async (sessionId) => {
     console.log('[Auth] Processing session ID:', sessionId);
     try {
       const response = await axios.post(`${API}/auth/session`, {}, {
