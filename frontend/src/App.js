@@ -53,9 +53,9 @@ function AuthProvider({ children }) {
       setProcessingSession(false);
       navigate('/');
     }
-  };
+  }, [navigate, setUser, setLoading, setProcessingSession]);
 
-  const checkAuth = async () => {
+  const checkAuth = React.useCallback(async () => {
     try {
       const response = await axios.get(`${API}/auth/me`, { withCredentials: true });
       setUser(response.data);
