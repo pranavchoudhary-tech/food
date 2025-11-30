@@ -222,7 +222,88 @@ async def get_current_user(request: Request) -> Optional[User]:
     
     return User(**user_doc)
 
-# Auth Routes
+# Auth Routes - Custom Email/Password Authentication
+@api_router.post("/auth/signup", response_model=Token)
+async def signup(signup_data: SignupRequest, response: Response):
+    """Create a new user account with email and password"""
+    # Check if user already exists
+    existing_user = await db.users.find_one({"email": signup_data.email})
+    if existing_user:
+        raise HTTPException(status_code=400, detail="Email already registered")
+    
+    # Validate password strength (minimum 6 characters)
+    if len(signup_data.password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
+    
+    # Create new user
+    user = User(
+        email=signup_data.email,
+        name=signup_data.name,
+        picture=None,
+        role=None
+    )
+    
+    # Hash password and store credentials
+    password_hash = get_password_hash(signup_data.password)
+    
+    # Store user
+    user_dict = user.model_dump()
+    user_dict["created_at"] = user_dict["created_at"].isoformat()
+    user_dict["password_hash"] = password_hash
+    await db.users.insert_one(user_dict)
+    
+    # Create access token
+    access_token = create_access_token(data={"sub": user.id})
+    
+    # Set cookie
+    response.set_cookie(
+        key="session_token",
+        value=access_token,
+        httponly=False,
+        secure=True,
+        samesite="lax",
+        path="/",
+        max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60
+    )
+    
+    return Token(access_token=access_token, token_type="bearer", user=user)
+
+@api_router.post("/auth/login", response_model=Token)
+async def login(login_data: LoginRequest, response: Response):
+    """Login with email and password"""
+    # Find user
+    user_doc = await db.users.find_one({"email": login_data.email})
+    if not user_doc:
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    
+    # Verify password
+    if "password_hash" not in user_doc:
+        raise HTTPException(status_code=401, detail="Account created with OAuth. Please use Google login.")
+    
+    if not verify_password(login_data.password, user_doc["password_hash"]):
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    
+    # Create user object (exclude password_hash)
+    user_doc.pop("password_hash", None)
+    user = User(**user_doc)
+    
+    # Create access token
+    access_token = create_access_token(data={"sub": user.id})
+    
+    # Set cookie
+    response.set_cookie(
+        key="session_token",
+        value=access_token,
+        httponly=False,
+        secure=True,
+        samesite="lax",
+        path="/",
+        max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60
+    )
+    
+    return Token(access_token=access_token, token_type="bearer", user=user)
+
+# Auth Routes - OAuth (Emergent)
 @api_router.post("/auth/session")
 async def process_session(response: Response, x_session_id: str = Header(None)):
     if not x_session_id:
